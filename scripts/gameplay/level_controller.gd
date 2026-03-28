@@ -1,20 +1,14 @@
 extends Node2D
 
-const NavigationGridScript = preload("res://scripts/gameplay/navigation/navigation_grid.gd")
-
 signal level_failed
 signal level_completed
 
 @export var player_scene: PackedScene
 @export var level_title := "Level"
-@export var navigation_origin := Vector2.ZERO
-@export var navigation_world_size := Vector2(1152.0, 648.0)
-@export var navigation_cell_size := 64.0
 
 @onready var player_spawn: Marker2D = $Markers/PlayerSpawn
 @onready var enemy_spawns_root: Node = $Markers/EnemySpawns
 @onready var goal_point: Marker2D = $Markers/GoalPoint
-@onready var walls_root: Node2D = $Environment/Walls
 @onready var actors_root: Node2D = $Actors
 @onready var enemies_root: Node2D = $Actors/Enemies
 @onready var level_label: Label = $CanvasLayer/HUD/LevelLabel
@@ -27,11 +21,9 @@ var pending_enemy_actions := 0
 var is_enemy_turn_in_progress := false
 var is_game_over := false
 var is_level_complete := false
-var navigation_grid = null
 
 
 func _ready() -> void:
-	_build_navigation_grid()
 	_spawn_player()
 	_spawn_enemies()
 	_connect_ui()
@@ -68,15 +60,12 @@ func _spawn_player() -> void:
 	actors_root.add_child(player)
 	player.global_position = player_spawn.global_position
 	player.snap_to_current_position()
-	player.set_navigation_grid(navigation_grid)
 	player.turn_state_changed.connect(_on_player_turn_state_changed)
 	player.movement_finished.connect(_on_player_movement_finished)
 	player.start_turn()
 
-
 func _spawn_enemies() -> void:
 	enemies.clear()
-
 	for child in enemy_spawns_root.get_children():
 		if child.get_script() == null:
 			continue
@@ -92,7 +81,6 @@ func _spawn_enemies() -> void:
 		enemies_root.add_child(enemy)
 		enemy.global_position = spawn_point.global_position
 		enemy.snap_to_current_position()
-		enemy.set_navigation_grid(navigation_grid)
 		enemy.setup_from_definition(spawn_point.enemy_definition)
 		enemy.turn_action_finished.connect(_on_enemy_turn_action_finished)
 		enemies.append(enemy)
@@ -144,7 +132,7 @@ func _start_enemy_turn() -> void:
 		return
 
 	for enemy in enemies:
-		enemy.take_turn(player.global_position)
+		enemy.take_turn(player.position)
 
 
 func _finish_enemy_turn() -> void:
@@ -161,7 +149,7 @@ func _is_player_caught() -> bool:
 		return false
 
 	for enemy in enemies:
-		if enemy.is_touching_point(player.global_position):
+		if enemy.is_touching_point(player.position):
 			return true
 
 	return false
@@ -191,11 +179,6 @@ func _has_player_reached_goal() -> bool:
 		return false
 
 	return player.global_position.distance_to(goal_point.global_position) <= goal_point.activation_radius
-
-
-func _build_navigation_grid() -> void:
-	navigation_grid = NavigationGridScript.new()
-	navigation_grid.configure(navigation_origin, navigation_world_size, navigation_cell_size, walls_root)
 
 
 func _update_ui() -> void:
