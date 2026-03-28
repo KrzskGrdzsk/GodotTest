@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_definition.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/actors/enemy_chaser.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Red Chaser"
+enemy_scene = ExtResource("2")
+movement_speed = 180.0
+move_distance_per_turn = 100.0
+catch_distance = 48.0
+tint = Color(0.94, 0.33, 0.33, 1)

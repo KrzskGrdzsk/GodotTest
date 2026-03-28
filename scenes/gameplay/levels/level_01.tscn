@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dvxychvywje7s"]
+
+[ext_resource type="Script" uid="uid://dm1aumcfwbdwk" path="res://scripts/gameplay/level_controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/actors/player.tscn" id="2"]
+[ext_resource type="Script" uid="uid://8qfdw4dxxgg4" path="res://scripts/gameplay/spawn/enemy_spawn_point.gd" id="3"]
+[ext_resource type="Resource" path="res://resources/enemies/chaser_red.tres" id="4"]
+[ext_resource type="Resource" path="res://resources/enemies/chaser_orange.tres" id="5"]
+[ext_resource type="Resource" path="res://resources/enemies/chaser_pink.tres" id="6"]
+[ext_resource type="Script" uid="uid://bqy53roxu2ayb" path="res://scripts/gameplay/spawn/goal_point.gd" id="7"]
+[ext_resource type="Texture2D" uid="uid://6l35f6qrth2x" path="res://icon.svg" id="8"]
+[ext_resource type="PackedScene" uid="uid://0ai8qrx1bqyv" path="res://scenes/gameplay/environment/wall_block.tscn" id="9"]
+
+[node name="Level01" type="Node2D" unique_id=254884728]
+script = ExtResource("1")
+player_scene = ExtResource("2")
+level_title = "Level 01"
+
+[node name="Markers" type="Node2D" parent="." unique_id=1827257917]
+
+[node name="PlayerSpawn" type="Marker2D" parent="Markers" unique_id=1417015685]
+position = Vector2(576, 324)
+
+[node name="GoalPoint" type="Marker2D" parent="Markers" unique_id=1374926953]
+position = Vector2(1056, 600)
+script = ExtResource("7")
+activation_radius = 60.0
+
+[node name="GoalVisual" type="Sprite2D" parent="Markers/GoalPoint" unique_id=314166477]
+modulate = Color(0.309804, 0.85098, 0.576471, 1)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("8")
+
+[node name="EnemySpawns" type="Node2D" parent="Markers" unique_id=1112688256]
+
+[node name="EnemySpawnA" type="Marker2D" parent="Markers/EnemySpawns" unique_id=1056874897]
+position = Vector2(160, 120)
+script = ExtResource("3")
+enemy_definition = ExtResource("4")
+
+[node name="EnemySpawnB" type="Marker2D" parent="Markers/EnemySpawns" unique_id=1857093134]
+position = Vector2(992, 120)
+script = ExtResource("3")
+enemy_definition = ExtResource("5")
+
+[node name="EnemySpawnC" type="Marker2D" parent="Markers/EnemySpawns" unique_id=1476829109]
+position = Vector2(160, 560)
+script = ExtResource("3")
+enemy_definition = ExtResource("6")
+
+[node name="Actors" type="Node2D" parent="." unique_id=1291300344]
+
+[node name="Enemies" type="Node2D" parent="Actors" unique_id=1130988289]
+
+[node name="Environment" type="Node2D" parent="." unique_id=1981990722]
+
+[node name="Walls" type="Node2D" parent="Environment" unique_id=1453354259]
+
+[node name="WallA" parent="Environment/Walls" unique_id=926280096 instance=ExtResource("9")]
+position = Vector2(384, 272)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Environment/Walls/WallA" unique_id=139327598]
+polygon = PackedVector2Array(-64, -32, 64, -32, 64, 32, -64, 32)
+
+[node name="WallB" parent="Environment/Walls" unique_id=1120235109 instance=ExtResource("9")]
+position = Vector2(400, 501)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Environment/Walls/WallB" unique_id=1349815506]
+position = Vector2(-2, -6)
+polygon = PackedVector2Array(-212, -75, 64, -32, 186, 89, -64, 32)
+
+[node name="WallC" parent="Environment/Walls" unique_id=1086327084 instance=ExtResource("9")]
+position = Vector2(600, 140)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Environment/Walls/WallC" unique_id=2142311332]
+position = Vector2(7, -26)
+polygon = PackedVector2Array(-64, -32, 64, -32, 68, 65, -113, 67)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1388416359]
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=1663979973]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="LevelLabel" type="Label" parent="CanvasLayer/HUD" unique_id=2064422319]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 180.0
+offset_bottom = 40.0
+text = "Level 01"
+
+[node name="TurnStatus" type="Label" parent="CanvasLayer/HUD" unique_id=332626138]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 420.0
+offset_bottom = 76.0
+text = "Dotrzyj do zielonego celu i unikaj wrogow"
+
+[node name="NextTurnButton" type="Button" parent="CanvasLayer/HUD" unique_id=935073953]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 88.0
+offset_right = 150.0
+offset_bottom = 120.0
+text = "Next Turn"

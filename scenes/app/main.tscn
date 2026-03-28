@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/app/main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/start_screen.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/levels/level_01.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/levels/level_02.tscn" id="5"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1")
+start_screen_scene = ExtResource("2")
+end_screen_scene = ExtResource("3")
+levels = Array[PackedScene]([ExtResource("4"), ExtResource("5")])
+
+[node name="LevelContainer" type="Node" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="OverlayRoot" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

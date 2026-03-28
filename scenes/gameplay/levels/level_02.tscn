@@ -1,0 +1,99 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/level_controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/actors/player.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/gameplay/spawn/enemy_spawn_point.gd" id="3"]
+[ext_resource type="Resource" path="res://resources/enemies/chaser_red.tres" id="4"]
+[ext_resource type="Resource" path="res://resources/enemies/chaser_orange.tres" id="5"]
+[ext_resource type="Resource" path="res://resources/enemies/chaser_pink.tres" id="6"]
+[ext_resource type="Script" path="res://scripts/gameplay/spawn/goal_point.gd" id="7"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/environment/wall_block.tscn" id="9"]
+
+[node name="Level02" type="Node2D"]
+script = ExtResource("1")
+player_scene = ExtResource("2")
+level_title = "Level 02"
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" type="Marker2D" parent="Markers"]
+position = Vector2(136, 620)
+
+[node name="GoalPoint" type="Marker2D" parent="Markers"]
+position = Vector2(1032, 104)
+script = ExtResource("7")
+activation_radius = 60.0
+
+[node name="GoalVisual" type="Sprite2D" parent="Markers/GoalPoint"]
+modulate = Color(0.309804, 0.85098, 0.576471, 1)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("8")
+
+[node name="EnemySpawns" type="Node2D" parent="Markers"]
+
+[node name="EnemySpawnA" type="Marker2D" parent="Markers/EnemySpawns"]
+position = Vector2(352, 128)
+script = ExtResource("3")
+enemy_definition = ExtResource("4")
+
+[node name="EnemySpawnB" type="Marker2D" parent="Markers/EnemySpawns"]
+position = Vector2(768, 620)
+script = ExtResource("3")
+enemy_definition = ExtResource("5")
+
+[node name="EnemySpawnC" type="Marker2D" parent="Markers/EnemySpawns"]
+position = Vector2(1024, 360)
+script = ExtResource("3")
+enemy_definition = ExtResource("6")
+
+[node name="Actors" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="Actors"]
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Walls" type="Node2D" parent="Environment"]
+
+[node name="WallA" parent="Environment/Walls" instance=ExtResource("9")]
+position = Vector2(352, 416)
+wall_size = Vector2(384, 64)
+
+[node name="WallB" parent="Environment/Walls" instance=ExtResource("9")]
+position = Vector2(736, 224)
+wall_size = Vector2(64, 256)
+
+[node name="WallC" parent="Environment/Walls" instance=ExtResource("9")]
+position = Vector2(864, 544)
+wall_size = Vector2(256, 64)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LevelLabel" type="Label" parent="CanvasLayer/HUD"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 180.0
+offset_bottom = 40.0
+text = "Level 02"
+
+[node name="TurnStatus" type="Label" parent="CanvasLayer/HUD"]
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 520.0
+offset_bottom = 76.0
+text = "Dotrzyj do punktu celu w prawym gornym rogu"
+
+[node name="NextTurnButton" type="Button" parent="CanvasLayer/HUD"]
+offset_left = 16.0
+offset_top = 88.0
+offset_right = 150.0
+offset_bottom = 120.0
+text = "Next Turn"

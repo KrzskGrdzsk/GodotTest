@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://0ai8qrx1bqyv"]
+
+[ext_resource type="Script" uid="uid://2btbgxehcn6v" path="res://scripts/gameplay/environment/wall_block.gd" id="1"]
+
+[node name="WallBlock" type="StaticBody2D" unique_id=1716257876]
+script = ExtResource("1")
+wall_polygon = PackedVector2Array(-64, -32, 64, -32, 64, 32, -64, 32)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1545096154]
+polygon = PackedVector2Array(-113, -63, 64, -32, 216, 71, -64, 32)
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=633662061]
+color = Color(0.2, 0.22, 0.24, 1)
+polygon = PackedVector2Array(-115, -64, 64, -32, 227, 75, -64, 32)
